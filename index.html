@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sobrecarga · Entrenamiento de fuerza a tu medida</title>
-<meta name="description" content="App de entrenamiento para gimnasio, fisicoculturismo, streetlifting y calistenia. Un programa a tu medida, hecho por un entrenador. Prueba 10 días gratis.">
+<meta name="description" content="App de entrenamiento para gimnasio, fisicoculturismo, streetlifting y calistenia. Un programa a tu medida, hecho por un entrenador. Gratis mientras dure la beta.">
 <meta property="og:title" content="Sobrecarga · Entrenamiento de fuerza a tu medida">
-<meta property="og:description" content="Un programa a tu medida, hecho por un entrenador. Prueba 10 días gratis.">
+<meta property="og:description" content="Un programa a tu medida, hecho por un entrenador. Gratis mientras dure la beta.">
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Crect x='12' y='34' width='9' height='18' rx='2' fill='%23F1EEE8' opacity='.55'/%3E%3Crect x='27.5' y='26' width='9' height='26' rx='2' fill='%23F1EEE8' opacity='.8'/%3E%3Crect x='43' y='17' width='9' height='35' rx='2' fill='%23FF7A3D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +73,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:#C9C5BE}
+.lim{margin:10px 0 0;padding-left:20px;color:#C9C5BE}.lim li{margin-bottom:8px}.lim a{color:var(--acc)}
 .final{text-align:center;padding:84px 0}
 .final p{max-width:46ch;margin:16px auto 26px;color:#C9C5BE}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
@@ -105,7 +106,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes cmove{to{transform:translateX(calc(-50% - 8px))}}
 .cert{flex:0 0 auto;width:280px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .cert .pic{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
-.cert .pic img{width:100%;height:100%;object-fit:contain;display:block}
+.cert .pic canvas{width:100%;height:100%;object-fit:contain;display:block}
+.cert,.lb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(6,8,10,.92)}.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1000px,100%);text-align:center}
+.lb canvas{max-width:100%;max-height:80vh;border-radius:10px;background:#fff;display:block;margin:0 auto}
+.lb figcaption{margin-top:12px;color:#D6D2CB;font-size:15px}
+.lb .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .cert .pic.ph{background:linear-gradient(150deg,#1D232A,#151A1F);color:var(--acc)}
 .cert figcaption{padding:12px 14px;min-height:88px}
 .cert .pic{cursor:zoom-in}
@@ -133,16 +140,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="12" y="34" width="9" height="18" rx="2" fill="#F1EEE8" opacity=".55"/><rect x="27.5" y="26" width="9" height="26" rx="2" fill="#F1EEE8" opacity=".8"/><rect x="43" y="17" width="9" height="35" rx="2" fill="#FF7A3D"/><path d="M14 24 L34 10" stroke="#FF7A3D" stroke-width="4" stroke-linecap="round"/><path d="M26 9 L35 9.5 L32 18" fill="none" stroke="#FF7A3D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>SOBRECARGA</a>
-  <div class="links"><a href="#diferente">Por qué</a><a href="#funciones">Funciones</a><a href="#sobre-mi">Sobre mí</a><a href="#precios">Precios</a><a href="#asesoria">Asesoría</a><a href="#dudas">Dudas</a><a class="btn pri" href="#descargar">Descargar</a></div>
+  <div class="links"><a href="#diferente">Por qué</a><a href="#funciones">Funciones</a><a href="#sobre-mi">Sobre mí</a><a href="#beta">Beta</a><a href="#precios">Precios</a><a href="#asesoria">Asesoría</a><a href="#dudas">Dudas</a><a class="btn pri" href="#descargar">Descargar</a></div>
 </div></nav>
 
 <header class="wrap hero">
   <div>
-    <span class="eyebrow">App de entrenamiento de fuerza</span>
+    <span class="eyebrow">App de entrenamiento de fuerza · Beta</span>
     <h1>Entrena con<br>un plan hecho<br><span style="color:var(--acc)">para ti.</span></h1>
     <p class="lead">Anota tus series y ve cómo avanzas, semana a semana.</p>
     <div class="ctas" id="descargar"><a class="btn pri" href="https://yqtxopjspriaqwvqklql.supabase.co/storage/v1/object/public/app/Sobrecarga.apk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Descargar para Android</a><a class="btn" href="#como">Cómo funciona</a></div>
-    <p class="note muted">10 días de prueba gratis. Por ahora solo en Android. ¿La prefieres desde Google Play? <a href="mailto:sobrecargasoporte@gmail.com?subject=Quiero%20la%20beta%20en%20Google%20Play&amp;body=Hola%20Amauri%2C%20quiero%20entrar%20a%20la%20beta.%0AMi%20correo%20de%20Gmail%20(el%20de%20mi%20Play%20Store)%3A%20">Únete a la beta</a>.</p>
+    <p class="note muted">Está en beta y mientras tanto es <b style="color:var(--ink)">gratis</b>. Por ahora solo en Android. ¿La prefieres desde Google Play? <a href="mailto:sobrecargasoporte@gmail.com?subject=Quiero%20la%20beta%20en%20Google%20Play&amp;body=Hola%20Amauri%2C%20quiero%20entrar%20a%20la%20beta.%0AMi%20correo%20de%20Gmail%20(el%20de%20mi%20Play%20Store)%3A%20">Únete a la beta</a>.</p>
   </div>
   <div class="phone"><img src="s_inicio.webp" alt="Pantalla de inicio de Sobrecarga con el entrenamiento del día" width="390" height="844"></div>
 </header>
@@ -152,9 +159,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span class="eyebrow">Por qué Sobrecarga</span>
     <h2>Por qué la hice así</h2>
     <div class="grid g2" style="margin-top:24px">
-      <div class="card dif"><span class="k">01</span><h3>Está hecha por un entrenador</h3><p>Estudié Cultura Física y compito. El plan se basa en lo que he aprendido estudiando y entrenando.</p></div>
-      <div class="card dif"><span class="k">02</span><h3>Te sugiere qué peso usar</h3><p>Según lo que hiciste la vez pasada y los discos que hay en tu gym.</p></div>
-      <div class="card dif"><span class="k">03</span><h3>También para calistenia y streetlifting</h3><p>Progresiones para front lever, planche y pino, y tu peso corporal cuenta en cada serie con lastre.</p></div>
+      <div class="card dif"><span class="k">01</span><h3>La hice yo, que soy entrenador</h3><p>Estudié Cultura Física, compito y asesoro gente. El plan se basa en lo que he aprendido estudiando, entrenando y viendo a mis asesorados.</p></div>
+      <div class="card dif"><span class="k">02</span><h3>Te digo qué peso usar</h3><p>Según lo que hiciste la vez pasada, qué tan pesado lo sentiste y los discos que hay en tu gym.</p></div>
+      <div class="card dif"><span class="k">03</span><h3>También para calistenia y streetlifting</h3><p>Progresiones para front lever, planche y pino. En dominadas, fondos y muscle-up el lastre se ajusta solo, contando tu peso corporal.</p></div>
       <div class="card dif"><span class="k">04</span><h3>Y si quieres, te asesoro yo</h3><p>Usa la app por tu cuenta o conmigo revisando tus registros cada semana.</p></div>
     </div>
   </div>
@@ -180,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="grid g3" style="margin-top:24px">
       <div class="card step"><div class="n">1</div><div><h3>Cuéntame de ti</h3><p>Qué entrenas, cuántos días puedes y con qué equipo cuentas.</p></div></div>
       <div class="card step"><div class="n">2</div><div><h3>Entrena y anota</h3><p>Peso, repeticiones y qué tan pesado se sintió.</p></div></div>
-      <div class="card step"><div class="n">3</div><div><h3>Progresa</h3><p>Con tus registros sabes cuándo subir, cuándo bajarle y cómo vas.</p></div></div>
+      <div class="card step"><div class="n">3</div><div><h3>Progresa</h3><p>Con tus registros te digo cuándo subir, cuándo bajarle y cómo vas.</p></div></div>
     </div>
   </div>
 </section>
@@ -190,12 +197,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span class="eyebrow">Funciones</span>
     <h2>Lo que vas a encontrar</h2>
     <div class="grid g3" style="margin-top:24px">
-      <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></svg></div><h3>Tus marcas</h3><p>Récords y cómo sube tu fuerza.</p></div>
+      <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></svg></div><h3>Tus marcas</h3><p>Récords, tu fuerza estimada y en qué nivel vas.</p></div>
       <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M8 21v-6l-2-4 6-1 6 1-2 4v6"/></svg></div><h3>Mapa muscular</h3><p>Ves qué músculos llevas bien y a cuáles les falta.</p></div>
       <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/></svg></div><h3>Rumbo a tu competencia</h3><p>Un plan por fases hacia tu fecha.</p></div>
       <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div><h3>Cardio que suma</h3><p>Sin quitarle a tus pesas.</p></div>
       <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><h3>A tu tiempo</h3><p>¿Solo tienes 45 minutos? Haces lo importante.</p></div>
       <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l10-10a3 3 0 0 1 6 6L10 20a3 3 0 0 1-6-6ZM10 10l4 4"/></svg></div><h3>Cuida tus molestias</h3><p>Si algo molesta, cambias lo que lo carga.</p></div>
+      <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Tu semana se acomoda</h3><p>Cambia tus días cuando quieras. Lo que falta se ajusta con lo que ya hiciste.</p></div>
+      <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><h3>Entreno libre</h3><p>¿Solo quieres anotar lo que hiciste hoy? También se puede.</p></div>
+      <div class="card feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3>Tu reloj también cuenta</h3><p>Si quieres, conectas Health Connect: pasos, pulso en reposo y sueño para manejar la fatiga.</p></div>
     </div>
     <div class="shots">
       <figure><img src="s_inicio.webp" alt="Inicio con el entrenamiento de hoy" loading="lazy" width="390" height="844"><figcaption>Tu entrenamiento de hoy</figcaption></figure>
@@ -209,17 +219,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="sobre-mi">
   <div class="wrap">
     <span class="eyebrow">Sobre mí</span>
-    <h2 style="margin-top:6px">Quién está detrás</h2>
+    <h2 style="margin-top:6px">Quién soy</h2>
     <div class="about">
       <figure class="me" style="margin:0">
         <img src="img/yo.webp" alt="Arturo Amauri Moreno Pérez en tarima, Mr. Novato 2025" width="800" height="1000">
         <figcaption>Arturo Amauri Moreno Pérez<span>Entrenador personal · creador de Sobrecarga</span></figcaption>
       </figure>
       <div>
-        <p>Llevo entre 9 y 10 años entrenando. Empecé con calistenia y después me pasé a las pesas. He competido a nivel regional y mi logro más importante es el primer lugar en Classic Physique Principiantes del Mr. Novato 2025. Hoy sigo preparándome para competir.</p>
+        <p>Soy Amauri. Llevo entre 9 y 10 años entrenando: empecé con calistenia y después me pasé a las pesas. He competido a nivel regional y de lo que más orgulloso estoy es del primer lugar en Classic Physique Principiantes del Mr. Novato 2025. Ahorita sigo preparándome para volver a subirme a la tarima.</p>
         <div class="win"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span><b>1.er lugar · Classic Physique Principiantes</b><br>Mr. Novato 2025</span></div>
-        <p>Estudié Cultura Física en la BUAP porque siempre me apasionó el ejercicio y la ciencia detrás. Hoy estudio Sistemas Computacionales, y así nació Sobrecarga: juntar las dos cosas.</p>
-        <p>La hice porque quería una forma sencilla de llevar mis registros, que también sirviera para calistenia y streetlifting.</p>
+        <p>Estudié Cultura Física en la BUAP porque siempre me ha apasionado el ejercicio y la ciencia que hay detrás. Hoy estudio Sistemas Computacionales, y de juntar las dos cosas salió Sobrecarga.</p>
+        <p>Doy asesoría en línea y una clase de calistenia diaria aquí en Puebla. La app la hice porque yo mismo quería una forma sencilla de llevar mis registros, y que de paso sirviera para calistenia y streetlifting, que casi ninguna app toma en cuenta. Todavía la sigo puliendo, así que si algo no te late, dímelo.</p>
         <h3>Formación</h3>
         <ul class="tl">
           <li><i></i><div><b>Licenciatura en Cultura Física</b><br><span>Benemérita Universidad Autónoma de Puebla (BUAP) · 2021–2025</span></div></li>
@@ -232,27 +242,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
     <div class="certs">
-      <div class="head"><div><h3 style="margin:0">Certificados</h3><span class="muted" style="font-size:14px">Toca uno para verlo completo.</span></div><button class="cbtn" type="button" id="cpause" aria-pressed="false">Pausar</button></div>
+      <div class="head"><div><h3 style="margin:0">Certificados</h3><span class="muted" style="font-size:14px">Toca uno para verlo en grande.</span></div><button class="cbtn" type="button" id="cpause" aria-pressed="false">Pausar</button></div>
       <div class="cv" id="cv" aria-label="Certificados">
         <div class="ct" id="ct">
-          <!-- Para agregar un certificado: guarda la imagen en img/cert/ y copia un bloque <figure>. -->
-          <figure class="cert"><a class="pic" href="img/cert/buap-cultura-fisica.webp" target="_blank" rel="noopener" data-src="img/cert/buap-cultura-fisica.webp" aria-label="Ver certificado: Licenciatura en Cultura Física"></a><figcaption><b>Licenciatura en Cultura Física</b><span>BUAP · 2021–2025</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/nasm-cpt.webp" target="_blank" rel="noopener" data-src="img/cert/nasm-cpt.webp" aria-label="Ver certificado: Personal Fitness Trainer (CPT)"></a><figcaption><b>Personal Fitness Trainer (CPT)</b><span>National Academy of Sports Medicine</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/ec0474.webp" target="_blank" rel="noopener" data-src="img/cert/ec0474.webp" aria-label="Ver certificado: EC0474 · Entrenador personal"></a><figcaption><b>EC0474 · Entrenador personal</b><span>CONOCER · 2026</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/entrenador-personal-stps.webp" target="_blank" rel="noopener" data-src="img/cert/entrenador-personal-stps.webp" aria-label="Ver certificado: Entrenador Personal orientado al Fitness"></a><figcaption><b>Entrenador Personal orientado al Fitness</b><span>Registro STPS · 2026</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/nutricion-inba.webp" target="_blank" rel="noopener" data-src="img/cert/nutricion-inba.webp" aria-label="Ver certificado: Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva"></a><figcaption><b>Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva</b><span>INBA México · 160 h · 2026</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/nutricion-iiaff.webp" target="_blank" rel="noopener" data-src="img/cert/nutricion-iiaff.webp" aria-label="Ver certificado: Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva"></a><figcaption><b>Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva</b><span>IIAFF · 160 h · 2026</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/fuerza-potencia.webp" target="_blank" rel="noopener" data-src="img/cert/fuerza-potencia.webp" aria-label="Ver certificado: Curso Avanzado en Fuerza y Potencia Muscular"></a><figcaption><b>Curso Avanzado en Fuerza y Potencia Muscular</b><span>Exercise Physiology & Training · 25 h · 2024</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/biomecanica.webp" target="_blank" rel="noopener" data-src="img/cert/biomecanica.webp" aria-label="Ver certificado: Biomecánica, sistemática y programación en el fitness"></a><figcaption><b>Biomecánica, sistemática y programación en el fitness</b><span>Escuela Entreno con Ciencia · 2023</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/icen-hipertrofia.webp" target="_blank" rel="noopener" data-src="img/cert/icen-hipertrofia.webp" aria-label="Ver certificado: Programación avanzada para hipertrofia y composición corporal"></a><figcaption><b>Programación avanzada para hipertrofia y composición corporal</b><span>ICEN · 15 h</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/nasm-diet-exercise.webp" target="_blank" rel="noopener" data-src="img/cert/nasm-diet-exercise.webp" aria-label="Ver certificado: Science of Diet and Exercise (3 cursos)"></a><figcaption><b>Science of Diet and Exercise (3 cursos)</b><span>NASM · 2025</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/science-of-exercise.webp" target="_blank" rel="noopener" data-src="img/cert/science-of-exercise.webp" aria-label="Ver certificado: Science of Exercise"></a><figcaption><b>Science of Exercise</b><span>University of Colorado Boulder · 2026</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/young-athletes.webp" target="_blank" rel="noopener" data-src="img/cert/young-athletes.webp" aria-label="Ver certificado: The Science of Training Young Athletes"></a><figcaption><b>The Science of Training Young Athletes</b><span>University of Florida · 2025</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/unam-obesidad.webp" target="_blank" rel="noopener" data-src="img/cert/unam-obesidad.webp" aria-label="Ver certificado: Nutrición y obesidad: control de sobrepeso"></a><figcaption><b>Nutrición y obesidad: control de sobrepeso</b><span>UNAM · 2025</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/unam-mediciones.webp" target="_blank" rel="noopener" data-src="img/cert/unam-mediciones.webp" aria-label="Ver certificado: Mediciones corporales para la salud"></a><figcaption><b>Mediciones corporales para la salud</b><span>UNAM · 2026</span></figcaption></figure>
-          <figure class="cert"><a class="pic" href="img/cert/unam-planes.webp" target="_blank" rel="noopener" data-src="img/cert/unam-planes.webp" aria-label="Ver certificado: Planes alimentarios para todos"></a><figcaption><b>Planes alimentarios para todos</b><span>UNAM · 2026</span></figcaption></figure>
+          <!-- Para agregar un certificado: guarda la imagen en img/cert/ y copia un bloque <figure> (sin enlace a la imagen). -->
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/buap-cultura-fisica.webp" aria-label="Ver certificado: Licenciatura en Cultura Física"></div><figcaption><b>Licenciatura en Cultura Física</b><span>BUAP · 2021–2025</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/nasm-cpt.webp" aria-label="Ver certificado: Personal Fitness Trainer (CPT)"></div><figcaption><b>Personal Fitness Trainer (CPT)</b><span>National Academy of Sports Medicine</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/ec0474.webp" aria-label="Ver certificado: EC0474 · Entrenador personal"></div><figcaption><b>EC0474 · Entrenador personal</b><span>CONOCER · 2026</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/entrenador-personal-stps.webp" aria-label="Ver certificado: Entrenador Personal orientado al Fitness"></div><figcaption><b>Entrenador Personal orientado al Fitness</b><span>Registro STPS · 2026</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/nutricion-inba.webp" aria-label="Ver certificado: Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva"></div><figcaption><b>Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva</b><span>INBA México · 160 h · 2026</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/nutricion-iiaff.webp" aria-label="Ver certificado: Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva"></div><figcaption><b>Diplomado Internacional: Asesor en Nutrición Fitness y Deportiva</b><span>IIAFF · 160 h · 2026</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/fuerza-potencia.webp" aria-label="Ver certificado: Curso Avanzado en Fuerza y Potencia Muscular"></div><figcaption><b>Curso Avanzado en Fuerza y Potencia Muscular</b><span>Exercise Physiology & Training · 25 h · 2024</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/biomecanica.webp" aria-label="Ver certificado: Biomecánica, sistemática y programación en el fitness"></div><figcaption><b>Biomecánica, sistemática y programación en el fitness</b><span>Escuela Entreno con Ciencia · 2023</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/icen-hipertrofia.webp" aria-label="Ver certificado: Programación avanzada para hipertrofia y composición corporal"></div><figcaption><b>Programación avanzada para hipertrofia y composición corporal</b><span>ICEN · 15 h</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/nasm-diet-exercise.webp" aria-label="Ver certificado: Science of Diet and Exercise (3 cursos)"></div><figcaption><b>Science of Diet and Exercise (3 cursos)</b><span>NASM · 2025</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/science-of-exercise.webp" aria-label="Ver certificado: Science of Exercise"></div><figcaption><b>Science of Exercise</b><span>University of Colorado Boulder · 2026</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/young-athletes.webp" aria-label="Ver certificado: The Science of Training Young Athletes"></div><figcaption><b>The Science of Training Young Athletes</b><span>University of Florida · 2025</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/unam-obesidad.webp" aria-label="Ver certificado: Nutrición y obesidad: control de sobrepeso"></div><figcaption><b>Nutrición y obesidad: control de sobrepeso</b><span>UNAM · 2025</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/unam-mediciones.webp" aria-label="Ver certificado: Mediciones corporales para la salud"></div><figcaption><b>Mediciones corporales para la salud</b><span>UNAM · 2026</span></figcaption></figure>
+          <figure class="cert"><div class="pic" role="button" tabindex="0" data-src="img/cert/unam-planes.webp" aria-label="Ver certificado: Planes alimentarios para todos"></div><figcaption><b>Planes alimentarios para todos</b><span>UNAM · 2026</span></figcaption></figure>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="beta">
+  <div class="wrap">
+    <span class="eyebrow">Beta</span>
+    <h2>Está en beta, y mientras tanto es gratis</h2>
+    <p class="muted" style="max-width:60ch;margin:0">Todavía la estoy puliendo, así que por ahora la puedes usar completa sin pagar nada. Lo único que te pido a cambio es que me digas qué falla o qué le cambiarías.</p>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card"><h3>Lo que tienes que saber</h3><ul class="lim">
+        <li>Por ahora solo es para Android. En iPhone todavía no.</li>
+        <li>Puede tener errores. Los voy corrigiendo y saco actualizaciones seguido.</li>
+        <li>Algunas cosas pueden cambiar de lugar o de nombre entre una versión y otra.</li>
+        <li>En Google Play entras por invitación: me mandas el Gmail de tu Play Store y te agrego.</li>
+        <li>Tus registros se guardan en tu cuenta. Aun así, de vez en cuando exporta tu historial desde Perfil.</li>
+      </ul></div>
+      <div class="card"><h3>Cómo entrar</h3><ul class="lim">
+        <li><b>Desde Google Play:</b> <a href="mailto:sobrecargasoporte@gmail.com?subject=Quiero%20la%20beta%20en%20Google%20Play&amp;body=Hola%20Amauri%2C%20quiero%20entrar%20a%20la%20beta.%0AMi%20correo%20de%20Gmail%20(el%20de%20mi%20Play%20Store)%3A%20">escríbeme</a> y te mando la invitación.</li>
+        <li><b>Directo:</b> la descargas desde aquí y la instalas.</li>
+        <li>Cuando termine la beta te aviso antes. Nadie te va a cobrar sin que tú lo elijas.</li>
+      </ul></div>
     </div>
   </div>
 </section>
@@ -260,8 +292,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="precios">
   <div class="wrap">
     <span class="eyebrow">Precios</span>
-    <h2>Pruébala 10 días gratis</h2>
-    <p class="muted" style="max-width:56ch;margin:0">Después eliges tu plan. Todos incluyen lo mismo; entre más tiempo, menos pagas al mes.</p>
+    <h2>Precios cuando salga</h2>
+    <p class="muted" style="max-width:58ch;margin:0">Mientras dure la beta no pagas. Cuando salga la versión final, estos van a ser los planes, con 10 días de prueba gratis para quien llegue nuevo. Todos incluyen lo mismo; entre más tiempo, menos pagas al mes.</p>
     <div class="grid plans" style="margin-top:24px"><div class="card plan"><b>Mensual</b><span class="pr">$149</span><span class="muted">al mes</span></div><div class="card plan hot"><em>Recomendado</em><b>Trimestral</b><span class="pr">$399</span><span class="muted">3 meses · $133 al mes</span></div><div class="card plan"><b>Semestral</b><span class="pr">$749</span><span class="muted">6 meses · $125 al mes</span></div><div class="card plan"><em>Mejor precio</em><b>Anual</b><span class="pr">$1,299</span><span class="muted">12 meses · $108 al mes</span></div></div>
     <p class="muted" style="font-size:14px;margin-top:12px">Precios en pesos mexicanos.</p>
   </div>
@@ -287,13 +319,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span class="eyebrow">Dudas</span>
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Funciona en iPhone?</summary><p>Por ahora no, solo Android.</p></details>
-    <details><summary>¿Está en Play Store?</summary><p>Está en beta cerrada. <a href="mailto:sobrecargasoporte@gmail.com?subject=Quiero%20la%20beta%20en%20Google%20Play&amp;body=Hola%20Amauri%2C%20quiero%20entrar%20a%20la%20beta.%0AMi%20correo%20de%20Gmail%20(el%20de%20mi%20Play%20Store)%3A%20">Escríbeme</a> con el correo de Gmail que usas en tu Play Store y te mando la invitación. Si no, la descargas directo desde aquí.</p></details>
+    <details><summary>¿Está en Play Store?</summary><p>Sí, en beta cerrada. <a href="mailto:sobrecargasoporte@gmail.com?subject=Quiero%20la%20beta%20en%20Google%20Play&amp;body=Hola%20Amauri%2C%20quiero%20entrar%20a%20la%20beta.%0AMi%20correo%20de%20Gmail%20(el%20de%20mi%20Play%20Store)%3A%20">Escríbeme</a> con el correo de Gmail que usas en tu Play Store y te mando la invitación. Si no, la descargas directo desde aquí.</p></details>
     <details><summary>¿Cómo la instalo?</summary><p>Desde tu celular toca "Descargar para Android" y abre el archivo. Android te va a pedir permiso para instalarla; acéptalo y listo.</p></details>
     <details><summary>¿Necesito saber de entrenamiento?</summary><p>No. Si vas empezando, arrancas con ejercicios sencillos y cada término viene explicado.</p></details>
     <details><summary>¿Necesito internet en el gimnasio?</summary><p>No. Tus series se guardan en el celular y se suben cuando vuelves a tener señal.</p></details>
     <details><summary>¿Puedo guardar mis datos?</summary><p>Sí, desde Perfil exportas todo tu historial cuando quieras.</p></details>
     <details><summary>¿Qué pasa con mis datos?</summary><p>Solo sirven para tu entrenamiento. No se venden ni se comparten, y puedes borrar tu cuenta cuando quieras. <a href="privacidad.html">Aviso de privacidad</a>.</p></details>
-    <details><summary>¿Cuánto cuesta?</summary><p>Los primeros 10 días son gratis. Después, desde $149 al mes, y menos si eliges un plan más largo. <a href="#precios">Ver precios</a>.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Mientras esté en beta, nada. Cuando salga la versión final va a costar desde $149 al mes, y menos si eliges un plan más largo. <a href="#precios">Ver precios</a>.</p></details>
+    <details><summary>¿Qué pasa cuando termine la beta?</summary><p>Te aviso antes. Tus registros se quedan en tu cuenta y tú decides si sigues con un plan o no.</p></details>
     <details><summary>¿En qué se basa?</summary><p>En libros y estudios de entrenamiento, y en lo que he aprendido entrenando y compitiendo.</p></details>
   </div>
 </section>
@@ -301,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="final">
   <div class="wrap">
     <h2>¿Empezamos?</h2>
-    <p>Los primeros 10 días van por mi cuenta.</p>
+    <p>Mientras dure la beta, va por mi cuenta.</p>
     <div class="ctas" style="justify-content:center"><a class="btn pri" href="https://yqtxopjspriaqwvqklql.supabase.co/storage/v1/object/public/app/Sobrecarga.apk">Descargar para Android</a><a class="btn" href="mailto:sobrecargasoporte@gmail.com?subject=Quiero%20la%20beta%20en%20Google%20Play&amp;body=Hola%20Amauri%2C%20quiero%20entrar%20a%20la%20beta.%0AMi%20correo%20de%20Gmail%20(el%20de%20mi%20Play%20Store)%3A%20">Beta en Google Play</a></div>
   </div>
 </section>
@@ -310,15 +343,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <span>© 2026 Sobrecarga · <a href="privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos</a> · <a href="borrar-cuenta.html">Borrar mi cuenta</a></span>
   <span>Contacto: <a href="mailto:sobrecargasoporte@gmail.com">sobrecargasoporte@gmail.com</a></span>
 </div></footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Certificado"><button class="x" id="lbx" type="button" aria-label="Cerrar">×</button><figure><canvas id="lbc"></canvas><figcaption id="lbt"></figcaption></figure></div>
 <script>
-/* Carrusel de certificados: avanza solo; se pausa al tocarlo, al pasar el mouse o con el botón. Si falta la imagen, muestra un sello. */
+/* Carrusel de certificados: avanza solo y se pausa al tocarlo, al pasar el mouse o con el botón.
+   Las imágenes se dibujan en un lienzo con marca de agua: no hay enlace a la imagen ni clic derecho para guardarla.
+   Para agregar uno: guarda la imagen en img/cert/ y copia un bloque <figure>. */
 (function(){var ct=document.getElementById('ct'),cv=document.getElementById('cv'),b=document.getElementById('cpause');if(!ct)return;
   var seal='<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/><path d="m9.5 9 1.8 1.8L14.8 7.5"/></svg>';
-  var n=ct.children.length;Array.prototype.slice.call(ct.children).forEach(function(f){var k=f.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});ct.appendChild(k)});
-  ct.querySelectorAll('.pic').forEach(function(p){var i=new Image();i.alt='';i.onload=function(){p.appendChild(i)};i.onerror=function(){p.classList.add('ph');p.innerHTML=seal};i.src=p.dataset.src;
-    var c=p.parentNode.querySelector('b');if(c)i.alt='Certificado: '+c.textContent});
+  var n=ct.children.length;Array.prototype.slice.call(ct.children).forEach(function(f){var k=f.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('[tabindex]').forEach(function(a){a.tabIndex=-1});ct.appendChild(k)});
+  var cache={};function load(src){return cache[src]||(cache[src]=new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=ko;i.src=src}))}
+  function paint(c,img,maxW){var s=Math.min(1,maxW/img.naturalWidth);c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);var x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+    x.save();x.translate(c.width/2,c.height/2);x.rotate(-Math.PI/7);var fs=Math.max(12,Math.round(c.width/26));x.font='700 '+fs+'px "Instrument Sans",system-ui,sans-serif';x.textAlign='center';x.fillStyle='rgba(30,30,30,.14)';
+    var d=Math.hypot(c.width,c.height),st=fs*3.2,k=0;for(var y=-d/2;y<d/2;y+=st,k++)x.fillText('Amauri Coaching · solo para consulta      Amauri Coaching · solo para consulta',(k%2)*fs*4,y);x.restore()}
+  function titulo(p){var t=p.parentNode.querySelector('b');return t?t.textContent:''}
+  ct.querySelectorAll('.pic').forEach(function(p){load(p.dataset.src).then(function(img){var c=document.createElement('canvas');paint(c,img,640);c.setAttribute('role','img');c.setAttribute('aria-label','Certificado: '+titulo(p));p.appendChild(c)},function(){p.classList.add('ph');p.innerHTML=seal})});
   ct.style.setProperty('--dur',Math.max(20,n*5)+'s');
-  cv.addEventListener('touchstart',function(){cv.classList.add('pz')},{passive:true});cv.addEventListener('touchend',function(){setTimeout(function(){if(b.getAttribute('aria-pressed')!=='true')cv.classList.remove('pz')},1500)});
+  var lb=document.getElementById('lb'),lbc=document.getElementById('lbc'),lbt=document.getElementById('lbt'),prev=null;
+  function abrir(p){if(p.classList.contains('ph'))return;prev=p;load(p.dataset.src).then(function(img){paint(lbc,img,Math.min(1600,Math.round(innerWidth*(devicePixelRatio||1))));lbt.textContent=titulo(p);lb.hidden=false;cv.classList.add('pz');document.getElementById('lbx').focus()})}
+  function cerrar(){lb.hidden=true;if(b.getAttribute('aria-pressed')!=='true')cv.classList.remove('pz');if(prev&&prev.focus)prev.focus()}
+  ct.addEventListener('click',function(e){var p=e.target.closest('.pic');if(p)abrir(p)});
+  ct.addEventListener('keydown',function(e){var p=e.target.closest('.pic');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(p)}});
+  document.getElementById('lbx').addEventListener('click',cerrar);lb.addEventListener('click',function(e){if(e.target===lb)cerrar()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)cerrar()});
+  document.addEventListener('contextmenu',function(e){if(e.target.closest('.cert,.lb'))e.preventDefault()});
+  document.addEventListener('dragstart',function(e){if(e.target.closest('.cert,.lb'))e.preventDefault()});
+  cv.addEventListener('touchstart',function(){cv.classList.add('pz')},{passive:true});cv.addEventListener('touchend',function(){setTimeout(function(){if(b.getAttribute('aria-pressed')!=='true'&&lb.hidden)cv.classList.remove('pz')},1500)});
   b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Reanudar':'Pausar';cv.classList.toggle('pz',on)});
 })();
 </script>
