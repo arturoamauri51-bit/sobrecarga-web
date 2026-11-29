@@ -100,8 +100,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .tl i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--acc);transform:translateY(-2px)}
 .certs{margin-top:34px}
 .certs .head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
-.cv{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.ct{display:flex;gap:16px;width:max-content;animation:cmove var(--dur,40s) linear infinite}
+.cv{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cv::-webkit-scrollbar{display:none} .cv.drag{cursor:grabbing} .cv.drag .pic{pointer-events:none} .ct{display:flex;gap:16px;width:max-content}
 .cv:hover .ct,.cv:focus-within .ct,.cv.pz .ct{animation-play-state:paused}
 @keyframes cmove{to{transform:translateX(calc(-50% - 8px))}}
 .cert{flex:0 0 auto;width:280px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -242,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
     <div class="certs">
-      <div class="head"><div><h3 style="margin:0">Certificados</h3><span class="muted" style="font-size:14px">Toca uno para verlo en grande.</span></div><button class="cbtn" type="button" id="cpause" aria-pressed="false">Pausar</button></div>
+      <div class="head"><div><h3 style="margin:0">Certificados</h3><span class="muted" style="font-size:14px">Desliza para verlos o toca uno para verlo en grande.</span></div><div style="display:flex;gap:6px"><button class="cbtn" type="button" id="cprev" aria-label="Certificado anterior">‹</button><button class="cbtn" type="button" id="cpause" aria-pressed="false">Pausar</button><button class="cbtn" type="button" id="cnext" aria-label="Siguiente certificado">›</button></div></div>
       <div class="cv" id="cv" aria-label="Certificados">
         <div class="ct" id="ct">
           <!-- Para agregar un certificado: guarda la imagen en img/cert/ y copia un bloque <figure> (sin enlace a la imagen). -->
@@ -304,10 +304,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span class="eyebrow">Asesoría 1 a 1</span>
     <h2>¿Quieres que te asesore?</h2>
     <p class="muted" style="max-width:56ch;margin:0">Reviso tus registros cada semana, ajusto tu plan y corrijo tu técnica por video. Incluye la app y una guía de técnica en 3D de cada ejercicio de tu plan.</p>
-    <div class="grid g3" style="margin-top:24px">
+    <div class="grid g2" style="margin-top:24px">
       <div class="card plan"><b>Entrenamiento</b><span class="pr">$799</span><span class="muted">al mes · 3 meses por $2,199</span></div>
       <div class="card plan hot"><em>Más completo</em><b>Entrenamiento + nutrición</b><span class="pr">$1,199</span><span class="muted">al mes · 3 meses por $3,299</span></div>
-      <div class="card plan"><b>Preparación de competencia</b><span class="pr">$5,499</span><span class="muted">16 semanas, con nutrición</span></div>
     </div>
     <p style="margin-top:20px"><a class="btn pri" href="mailto:sobrecargasoporte@gmail.com?subject=Quiero%20asesor%C3%ADa%201%20a%201&amp;body=Hola%20Amauri%2C%20me%20interesa%20la%20asesor%C3%ADa.%0AEntreno%3A%20%0AMi%20objetivo%3A%20">Escríbeme</a></p>
     <p class="muted" style="font-size:14px;margin-top:8px">Te pido mínimo 3 meses, porque antes casi no se notan los cambios.</p>
@@ -367,7 +366,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)cerrar()});
   document.addEventListener('contextmenu',function(e){if(e.target.closest('.cert,.lb'))e.preventDefault()});
   document.addEventListener('dragstart',function(e){if(e.target.closest('.cert,.lb'))e.preventDefault()});
-  cv.addEventListener('touchstart',function(){cv.classList.add('pz')},{passive:true});cv.addEventListener('touchend',function(){setTimeout(function(){if(b.getAttribute('aria-pressed')!=='true'&&lb.hidden)cv.classList.remove('pz')},1500)});
+  /* Se mueve solo, y también lo puedes deslizar con el dedo, arrastrar con el mouse o usar las flechas */
+  var spd=70,hold=0,acc=0,pend=0,last=0,hover=false,drag=null,moved=false,rm=matchMedia('(prefers-reduced-motion: reduce)');
+  function half(){return ct.scrollWidth/2+8}
+  function wrap(){var w=half();if(cv.scrollLeft>=w)cv.scrollLeft-=w;else if(cv.scrollLeft<=0)cv.scrollLeft+=w}
+  function stop(){return cv.classList.contains('pz')||b.getAttribute('aria-pressed')==='true'||hover||drag||Date.now()<hold}
+  function tick(t){var dt=last?Math.min(64,t-last):16;last=t;
+    if(pend){var m=pend*.2;if(Math.abs(m)<1)m=pend;acc+=m;pend-=m;if(Math.abs(pend)<.5){acc+=pend;pend=0}}
+    else if(!stop()&&!rm.matches)acc+=spd*dt/1000;
+    var s=Math.trunc(acc);if(s){cv.scrollLeft+=s;acc-=s;if(!drag)wrap()}requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+  function nudge(){hold=Date.now()+3000}
+  function paso(){return (ct.children[0]?ct.children[0].offsetWidth:280)+16}
+  document.getElementById('cprev').addEventListener('click',function(){nudge();pend-=paso()});
+  document.getElementById('cnext').addEventListener('click',function(){nudge();pend+=paso()});
+  cv.addEventListener('scroll',function(){if(!drag&&!pend)wrap()},{passive:true});
+  cv.addEventListener('touchstart',function(){hold=Infinity;pend=0},{passive:true});
+  cv.addEventListener('touchend',nudge,{passive:true});cv.addEventListener('touchcancel',nudge,{passive:true});
+  cv.addEventListener('wheel',nudge,{passive:true});
+  cv.addEventListener('mouseenter',function(){hover=true});cv.addEventListener('mouseleave',function(){hover=false});
+  cv.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,s:cv.scrollLeft};moved=false;pend=0});
+  addEventListener('pointermove',function(e){if(!drag)return;var d=e.clientX-drag.x;if(!moved&&Math.abs(d)>6){moved=true;cv.classList.add('drag')}if(moved)cv.scrollLeft=drag.s-d});
+  addEventListener('pointerup',function(){if(!drag)return;drag=null;cv.classList.remove('drag');wrap();nudge();setTimeout(function(){moved=false},0)});
+  ct.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault()}},true);
+  cv.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){nudge();pend+=paso()}else if(e.key==='ArrowLeft'){nudge();pend-=paso()}});
   b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Reanudar':'Pausar';cv.classList.toggle('pz',on)});
 })();
 </script>
